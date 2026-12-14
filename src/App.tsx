@@ -3,6 +3,8 @@ import { FigmaService } from './services/figmaService';
 import { ComponentEditor } from './components/ComponentEditor';
 import { ThemeToggle } from './components/ThemeToggle';
 import { FigmaComponent } from './types/figma';
+import './App.css';
+import './App.css';
 
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -52,31 +54,39 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
-      <div className="container mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold mb-8">StyleLab</h1>
+    <div className={isDarkMode ? 'studio studio-dark' : 'studio'}>
+      <main className="studio-shell">
+        <header className="studio-cover">
+          <div className="studio-cover-copy">
+            <p className="studio-kicker">FIGMA / DESIGN SYSTEM</p>
+            <h1>StyleLab</h1>
+            <p className="studio-description">Студия импортированных компонентов и их стилей.</p>
+          </div>
+          <div className="studio-art" aria-hidden="true"><span /><span /><span /></div>
+        </header>
 
-        <div className="mb-8 space-y-4">
+        <section className="studio-import" aria-labelledby="import-title">
+          <h2 id="import-title">Импорт из Figma</h2>
           <div>
-            <label htmlFor="figma-access-token" className="block text-sm font-medium mb-2">Figma Access Token</label>
+            <label htmlFor="figma-access-token" className="studio-label">Figma Access Token</label>
             <input
               id="figma-access-token"
               type="password"
               value={accessToken}
               onChange={(e) => setAccessToken(e.target.value)}
-              className="w-full px-3 py-2 border rounded-md dark:bg-gray-800 dark:border-gray-700"
+              className="studio-input"
               placeholder="Введите токен доступа Figma"
             />
           </div>
 
           <div>
-            <label htmlFor="figma-file-key" className="block text-sm font-medium mb-2">Figma File Key</label>
+            <label htmlFor="figma-file-key" className="studio-label">Figma File Key</label>
             <input
               id="figma-file-key"
               type="text"
               value={fileKey}
               onChange={(e) => setFileKey(e.target.value)}
-              className="w-full px-3 py-2 border rounded-md dark:bg-gray-800 dark:border-gray-700"
+              className="studio-input"
               placeholder="Введите ключ файла Figma"
             />
           </div>
@@ -85,13 +95,13 @@ function App() {
             type="button"
             onClick={handleImport}
             disabled={!accessToken.trim() || !fileKey.trim()}
-            className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="studio-submit"
           >
             Импортировать компоненты
           </button>
-        </div>
+        </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="studio-components">
           {components.map(component => (
             <ComponentEditor
               key={component.id}
@@ -101,7 +111,7 @@ function App() {
             />
           ))}
         </div>
-      </div>
+      </main>
 
       <ThemeToggle
         isDarkMode={isDarkMode}
